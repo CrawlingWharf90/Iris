@@ -1,0 +1,18 @@
+#!/bin/sh
+# Iris launcher (put on PATH by unix_installer.sh).
+#   --launch / -init / -om / --update / --uninstall  -> iris_manager.py (runs with the system Python)
+#   anything else                                     -> the app inside the virtual environment
+IRIS_ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+PY=""
+[ -f "$IRIS_ROOT/.python" ] && PY="$(cat "$IRIS_ROOT/.python")"
+[ -n "$PY" ] && [ -x "$PY" ] || PY="$(command -v python3 || command -v python)"
+
+case "$1" in
+    --launch|--update|--uninstall|-init|--init|-om|--opt-mods)
+        exec "$PY" "$IRIS_ROOT/iris_manager.py" "$@" ;;
+esac
+if [ -x "$IRIS_ROOT/.venv/bin/iris" ]; then
+    exec "$IRIS_ROOT/.venv/bin/iris" "$@"
+fi
+echo "Iris is installed but not set up yet. Run:  iris -init" >&2
+exit 1

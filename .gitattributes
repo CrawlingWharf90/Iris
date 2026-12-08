@@ -1,0 +1,20 @@
+# Normalise line endings in the repository; check out with the right ones per file type.
+* text=auto eol=lf
+
+# Windows-only files need CRLF (batch files misbehave with LF: labels and goto break)
+*.cmd  text eol=crlf
+*.bat  text eol=crlf
+*.iss  text eol=crlf
+*.ps1  text eol=crlf
+
+# Unix scripts must keep LF, or the shebang breaks ("bad interpreter: /bin/sh^M")
+*.sh   text eol=lf
+bin/iris text eol=lf
+
+# Binary files
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.ico  binary
+*.zip  binary
+*.exe  binary

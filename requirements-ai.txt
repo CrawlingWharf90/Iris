@@ -1,0 +1,12 @@
+# Installed by `iris -init`, which first installs PyTorch with the right build:
+#   NVIDIA GPU -> https://download.pytorch.org/whl/cu128, macOS -> standard, otherwise CPU.
+torch>=2.4
+# FLUX.2 [klein] needs a very recent diffusers; if Flux2KleinPipeline is missing use:
+#   pip install -U git+https://github.com/huggingface/diffusers
+diffusers>=0.36
+transformers>=4.51.3
+accelerate>=1.0
+sentencepiece
+protobuf
+
+# Optional modules (dictation, no-text check) are offered by `iris -init` and `iris -om`.
